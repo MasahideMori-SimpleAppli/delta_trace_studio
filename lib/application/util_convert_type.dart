@@ -1,7 +1,9 @@
+import 'dart:convert';
+
 /// (en) The type that values of a key are converted to.
 ///
 /// (ja) キーの値の変換後の型です。
-enum EnumConvertType { int_, double_, bool_, string_ }
+enum EnumConvertType { int_, double_, bool_, string_, json_ }
 
 /// (en) The result of converting the values of a key.
 ///
@@ -46,11 +48,11 @@ class ConvertTypeResult {
 class UtilConvertType {
   /// (en) Converts the value of [key] in every item to [type].
   /// Null values and items without the key are not changed.
-  /// For int, double and bool, an empty string becomes null.
+  /// For int, double, bool and JSON, an empty string becomes null.
   ///
   /// (ja) 全ての要素の [key] の値を [type] に変換します。
   /// 値が null の要素と、キーを持たない要素は変更しません。
-  /// int、double、bool では、空文字は null になります。
+  /// int、double、bool、JSON では、空文字は null になります。
   ///
   /// * [items] : The items to convert.
   /// * [key] : The top-level key to convert.
@@ -85,14 +87,18 @@ class UtilConvertType {
   /// (en) Converts one value. Returns (false, null) if it cannot be converted.
   /// int uses int.parse rules (surrounding whitespace is ignored, 0x is
   /// accepted), double uses double.parse rules but rejects NaN and infinity
-  /// because they cannot be saved as JSON, and bool accepts "true" / "false"
-  /// in any case, as with EnumValueType.boolean_.
+  /// because they cannot be saved as JSON, bool accepts "true" / "false"
+  /// in any case, as with EnumValueType.boolean_, and JSON accepts maps,
+  /// lists, and strings that are JSON of a map or a list (e.g. the cells of
+  /// nested data in a CSV made with UtilCsv.fromItems).
   ///
   /// (ja) 値を1つ変換します。変換できない場合は (false, null) を返します。
   /// int は int.parse の規則（前後の空白は無視、0x も可）、double は
   /// double.parse の規則ですが、JSON で保存できない NaN と無限大は不可とします。
   /// bool は EnumValueType.boolean_ と同じく、大文字小文字を問わず
-  /// "true" / "false" を受け付けます。
+  /// "true" / "false" を受け付けます。JSON は Map、リスト、及び Map かリストの
+  /// JSON である文字列（例：UtilCsv.fromItems で作った CSV の入れ子のデータのセル）を
+  /// 受け付けます。
   ///
   /// * [v] : A non-null value.
   /// * [type] : The target type.
@@ -120,6 +126,15 @@ class UtilConvertType {
         if (v is String) return (true, v);
         if (v is num || v is bool) return (true, v.toString());
         return (false, null);
+      case EnumConvertType.json_:
+        if (v is Map || v is List) return (true, v);
+        if (v is! String) return (false, null);
+        try {
+          final r = jsonDecode(v);
+          return (r is Map || r is List) ? (true, r) : (false, null);
+        } on FormatException {
+          return (false, null);
+        }
     }
   }
 }

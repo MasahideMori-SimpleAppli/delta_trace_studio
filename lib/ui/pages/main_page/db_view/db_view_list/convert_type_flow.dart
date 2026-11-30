@@ -54,9 +54,12 @@ Future<bool> convertTypeFlow(
     cause: Cause(
       who: Actor(EnumActorType.system, "DeltaTraceStudio"),
       when: TemporalTrace(
-        nodes: [TimestampNode(timestamp: now, location: "DeltaTraceStudio App")],
+        nodes: [
+          TimestampNode(timestamp: now, location: "DeltaTraceStudio App"),
+        ],
       ),
-      what: "Converting the type of key '${choice.key}' to "
+      what:
+          "Converting the type of key '${choice.key}' to "
           "${choice.type.name} is performed through user UI actions.",
       why: "Run convert key type function.",
       from: "DeltaTraceStudio App",
@@ -93,6 +96,7 @@ Future<({String key, EnumConvertType type})?> _showConvertTypeDialog(
     EnumConvertType.double_: 'double',
     EnumConvertType.bool_: 'bool',
     EnumConvertType.string_: 'String',
+    EnumConvertType.json_: 'JSON (Map / List)',
   };
   return showDialog<({String key, EnumConvertType type})>(
     context: context,
@@ -119,7 +123,10 @@ Future<({String key, EnumConvertType type})?> _showConvertTypeDialog(
                 initialValue: type,
                 decoration: InputDecoration(labelText: l10n.convertTypeTarget),
                 items: labels.entries
-                    .map((e) => DropdownMenuItem(value: e.key, child: Text(e.value)))
+                    .map(
+                      (e) =>
+                          DropdownMenuItem(value: e.key, child: Text(e.value)),
+                    )
                     .toList(),
                 onChanged: (v) {
                   if (v != null) setState(() => type = v);

@@ -121,8 +121,9 @@ class _DbViewQueryState extends State<DbViewQuery> {
           selectedTarget = null;
         }
       }
-      queryResultNotifier.value =
-          JsonEncoder.withIndent('  ').convert(result.toDict());
+      queryResultNotifier.value = JsonEncoder.withIndent(
+        '  ',
+      ).convert(result.toDict());
       if (result.isSuccess) {
         appliedQueries.add(QueryWithTime(jsonObj, DateTime.now().toUtc()));
       }

@@ -58,6 +58,16 @@
   "csvColumnCountError": "{row} 行目の列数がヘッダーと一致しません。",
   "csvFormatError": "CSV の形式が正しくありません（{row} 行目から始まるレコード）。",
   "csvEncodingError": "UTF-8 の CSV のみ読み込めます。文字コードを UTF-8 にして保存し直してください。",
+  "exportCsv": "CSV 書き出し",
+  "csvExportTarget": "書き出すコレクション",
+  "csvExportTitle": "CSV 書き出し",
+  "csvExportDescription": "コレクション「{name}」の全 {count} 件を CSV で書き出します。入れ子のデータは JSON の文字列として 1 つのセルに入るので、取り込み先では長い文字列を入れられる型を指定してください。",
+  "csvExportAddBom": "BOM を付ける",
+  "csvExportAddBomSubtitle": "オンにすると、ファイルの先頭に BOM を付けます。表計算ソフトなどで UTF-8 として正しく読み込ませたい場合に使います。",
+  "csvExportReplaceLineBreaks": "値の中の改行を空白に置き換える",
+  "csvExportReplaceLineBreaksSubtitle": "値の中の改行を正しく読み込めない一部のソフト向けです。オンにすると、値の中の改行は失われます。",
+  "csvExportSuccess": "CSV を保存しました。",
+  "csvExportValueError": "CSV に変換できない値があります。",
   "newDbName": "(新規DB)",
   "@tree_section": {
     "description": "------ ツリービュー ------"

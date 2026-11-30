@@ -31,7 +31,12 @@ class DateRangeFilter {
   /// * [start] : The start of the range.
   /// * [end] : The end of the range.
   /// * [useLocal] : Whether the range was entered in local time.
-  const DateRangeFilter({this.key, this.start, this.end, this.useLocal = false});
+  const DateRangeFilter({
+    this.key,
+    this.start,
+    this.end,
+    this.useLocal = false,
+  });
 
   /// (en) Whether the filter is set.
   ///
@@ -109,7 +114,9 @@ Future<DateRangeFilter?> showDateRangeFilterDialog(
                         isExpanded: true,
                         isDense: true,
                         items: keys
-                            .map((k) => DropdownMenuItem(value: k, child: Text(k)))
+                            .map(
+                              (k) => DropdownMenuItem(value: k, child: Text(k)),
+                            )
                             .toList(),
                         onChanged: (v) {
                           if (v != null) {
@@ -225,7 +232,13 @@ Future<DateTime?> _pickDateTime(
   if (useLocal) {
     return DateTime(date.year, date.month, date.day, time.hour, time.minute);
   } else {
-    return DateTime.utc(date.year, date.month, date.day, time.hour, time.minute);
+    return DateTime.utc(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
   }
 }
 
@@ -273,12 +286,18 @@ class _DateTimeRow extends StatelessWidget {
             onPressed: onPick,
             child: Text(
               _format(l10n, value),
-              style: const TextStyle(fontFamily: 'Noto Sans Mono', fontSize: 13),
+              style: const TextStyle(
+                fontFamily: 'Noto Sans Mono',
+                fontSize: 13,
+              ),
             ),
           ),
         ),
         if (value != null)
-          IconButton(icon: const Icon(Icons.clear, size: 18), onPressed: onClear)
+          IconButton(
+            icon: const Icon(Icons.clear, size: 18),
+            onPressed: onClear,
+          )
         else
           const SizedBox(width: 40),
       ],

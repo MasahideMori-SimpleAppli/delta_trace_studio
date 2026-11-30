@@ -1,3 +1,14 @@
+## 1.2.0 (2026-12-01)
+
+* Updated delta_trace_db to 0.7.0.
+* Added CSV export of a collection (the button next to the DB export button).
+  Nested data is written as JSON text in one cell. A BOM can be added, and line breaks in values
+  can be replaced with spaces for applications that cannot read them.
+* Convert key type: added JSON (Map / List), which converts JSON text such as the cells of nested data
+  in an exported CSV back to maps and lists.
+* Query: running a query other than add on a collection that does not exist no longer creates
+  an empty collection (DeltaTraceDB 0.6.0).
+
 ## 1.1.2 (2026-11-20)
 
 * Updated delta_trace_db to 0.5.0.

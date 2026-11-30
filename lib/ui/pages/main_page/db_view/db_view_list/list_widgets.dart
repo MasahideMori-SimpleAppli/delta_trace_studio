@@ -74,7 +74,10 @@ class ItemCard extends StatelessWidget {
             const Divider(height: 8),
             SelectableText(
               jsonStr,
-              style: const TextStyle(fontFamily: 'Noto Sans Mono', fontSize: 13),
+              style: const TextStyle(
+                fontFamily: 'Noto Sans Mono',
+                fontSize: 13,
+              ),
             ),
           ],
         ),

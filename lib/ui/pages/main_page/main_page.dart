@@ -5,6 +5,7 @@ import 'package:delta_trace_studio/infrastructure/encryption/aes_gcm.dart';
 import 'package:delta_trace_studio/infrastructure/encryption/enum_encryption_formats.dart';
 import 'package:delta_trace_studio/infrastructure/file/util_export_dtdb.dart';
 import 'package:delta_trace_studio/src/generated/i18n/app_localizations.dart';
+import 'package:delta_trace_studio/ui/pages/main_page/csv_export_flow.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/csv_import_flow.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/enum_view_mode.dart';
@@ -23,6 +24,7 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> {
   final ExportOptions _exportOptions = ExportOptions();
+  final CsvExportOptions _csvExportOptions = CsvExportOptions();
 
   EnumViewMode _currentViewMode = EnumViewMode.listView;
 
@@ -56,9 +58,9 @@ class _MainPageState extends State<MainPage> {
             children: [
               Text(
                 _l10n.dbData,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               if (dbFileName != null)
                 Text(
@@ -107,6 +109,12 @@ class _MainPageState extends State<MainPage> {
             tooltip: _l10n.importDb,
             onPressed: _importDB,
           ),
+          if (loaded)
+            IconButton(
+              icon: const Icon(Icons.download),
+              tooltip: _l10n.exportDb,
+              onPressed: _exportDB,
+            ),
           IconButton(
             icon: const Icon(Icons.table_view),
             tooltip: _l10n.importCsv,
@@ -114,9 +122,11 @@ class _MainPageState extends State<MainPage> {
           ),
           if (loaded)
             IconButton(
-              icon: const Icon(Icons.download),
-              tooltip: _l10n.exportDb,
-              onPressed: _exportDB,
+              icon: const Icon(Icons.file_download_outlined),
+              tooltip: _l10n.exportCsv,
+              onPressed: localDB.raw.isEmpty
+                  ? null
+                  : () => exportCsvFlow(context, _csvExportOptions),
             ),
         ],
       ),
@@ -220,8 +230,9 @@ class _MainPageState extends State<MainPage> {
             localDB = newDB;
             dbFileName = file.name;
             dbVersion++;
-            selectedTarget =
-                newDB.raw.keys.isNotEmpty ? newDB.raw.keys.first : null;
+            selectedTarget = newDB.raw.keys.isNotEmpty
+                ? newDB.raw.keys.first
+                : null;
             appliedQueries.clear();
             _currentViewMode = EnumViewMode.listView;
           });
@@ -235,8 +246,9 @@ class _MainPageState extends State<MainPage> {
               localDB = newDB;
               dbFileName = file.name;
               dbVersion++;
-              selectedTarget =
-                  newDB.raw.keys.isNotEmpty ? newDB.raw.keys.first : null;
+              selectedTarget = newDB.raw.keys.isNotEmpty
+                  ? newDB.raw.keys.first
+                  : null;
               appliedQueries.clear();
               _currentViewMode = EnumViewMode.listView;
             });

@@ -53,9 +53,7 @@ Future<void> showDecryptResultDialog(
               Text(
                 fileName,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withAlpha(160),
+                  color: Theme.of(context).colorScheme.onSurface.withAlpha(160),
                 ),
               ),
               const SizedBox(height: 8),
@@ -194,8 +192,10 @@ Future<EnumEncryptionFormats?> showLoadFormatDialog(BuildContext context) {
         children: [
           SimpleDialogOption(
             child: Text(l10n.dialog_loadJson),
-            onPressed: () =>
-                Navigator.pop(dialogContext, EnumEncryptionFormats.noEncryption),
+            onPressed: () => Navigator.pop(
+              dialogContext,
+              EnumEncryptionFormats.noEncryption,
+            ),
           ),
           SimpleDialogOption(
             child: Text(l10n.dialog_decryptAesGcm),

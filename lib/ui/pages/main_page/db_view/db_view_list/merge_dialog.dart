@@ -47,8 +47,9 @@ class _MergeQueryParamsDialogState extends State<_MergeQueryParamsDialog> {
       _relationKey = init.relationKey.isNotEmpty ? init.relationKey : null;
       _selectedSourceKeys = List.from(init.sourceKeys);
       _outputCtrl.text = init.output;
-      _dslTmpCtrl.text =
-          const JsonEncoder.withIndent('  ').convert(init.dslTmp);
+      _dslTmpCtrl.text = const JsonEncoder.withIndent(
+        '  ',
+      ).convert(init.dslTmp);
       _serialBase = init.serialBase;
       _serialKey = init.serialKey;
     } else {
@@ -78,8 +79,7 @@ class _MergeQueryParamsDialogState extends State<_MergeQueryParamsDialog> {
   List<String> get _sourceCandidates =>
       _allCollections.where((c) => c != _base).toList();
 
-  List<String> get _sourceKeysSorted =>
-      (_keysOfSources().toList()..sort());
+  List<String> get _sourceKeysSorted => (_keysOfSources().toList()..sort());
 
   List<String> get _serialKeyCandidates =>
       _serialBase != null ? (_keysOf(_serialBase!).toList()..sort()) : [];
@@ -344,8 +344,7 @@ class _MergeQueryParamsDialogState extends State<_MergeQueryParamsDialog> {
         border: OutlineInputBorder(),
         isDense: true,
       ),
-      validator: (v) =>
-          (v == null || v.trim().isEmpty) ? 'Required' : null,
+      validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
     );
   }
 
@@ -361,8 +360,7 @@ class _MergeQueryParamsDialogState extends State<_MergeQueryParamsDialog> {
       minLines: 5,
       maxLines: 10,
       style: const TextStyle(fontFamily: 'Noto Sans Mono', fontSize: 13),
-      validator: (v) =>
-          (v == null || v.trim().isEmpty) ? 'Required' : null,
+      validator: (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
     );
   }
 
@@ -381,8 +379,7 @@ class _MergeQueryParamsDialogState extends State<_MergeQueryParamsDialog> {
         labelText: label,
         border: const OutlineInputBorder(),
         isDense: true,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String?>(

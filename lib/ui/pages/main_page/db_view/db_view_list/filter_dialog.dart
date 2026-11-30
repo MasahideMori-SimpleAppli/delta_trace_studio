@@ -59,23 +59,38 @@ class _FilterDialogState extends State<FilterDialog> {
     DropdownMenuItem(value: EnumNodeType.notEquals_, child: Text('≠')),
     DropdownMenuItem(value: EnumNodeType.greaterThan_, child: Text('>')),
     DropdownMenuItem(value: EnumNodeType.lessThan_, child: Text('<')),
-    DropdownMenuItem(value: EnumNodeType.greaterThanOrEqual_, child: Text('>=')),
+    DropdownMenuItem(
+      value: EnumNodeType.greaterThanOrEqual_,
+      child: Text('>='),
+    ),
     DropdownMenuItem(value: EnumNodeType.lessThanOrEqual_, child: Text('<=')),
-    DropdownMenuItem(value: EnumNodeType.regex_, child: Text(l10n.filterOpRegex)),
-    DropdownMenuItem(value: EnumNodeType.contains_, child: Text(l10n.filterOpContains)),
+    DropdownMenuItem(
+      value: EnumNodeType.regex_,
+      child: Text(l10n.filterOpRegex),
+    ),
+    DropdownMenuItem(
+      value: EnumNodeType.contains_,
+      child: Text(l10n.filterOpContains),
+    ),
     DropdownMenuItem(value: EnumNodeType.in_, child: Text(l10n.filterOpIn)),
-    DropdownMenuItem(value: EnumNodeType.notIn_, child: Text(l10n.filterOpNotIn)),
-    DropdownMenuItem(value: EnumNodeType.startsWith_, child: Text(l10n.filterOpStartsWith)),
-    DropdownMenuItem(value: EnumNodeType.endsWith_, child: Text(l10n.filterOpEndsWith)),
+    DropdownMenuItem(
+      value: EnumNodeType.notIn_,
+      child: Text(l10n.filterOpNotIn),
+    ),
+    DropdownMenuItem(
+      value: EnumNodeType.startsWith_,
+      child: Text(l10n.filterOpStartsWith),
+    ),
+    DropdownMenuItem(
+      value: EnumNodeType.endsWith_,
+      child: Text(l10n.filterOpEndsWith),
+    ),
   ];
 
   static List<DropdownMenuItem<EnumValueType>> _typeItems(
     AppLocalizations l10n,
   ) => [
-    DropdownMenuItem(
-      value: EnumValueType.datetime_,
-      child: Text('Datetime'),
-    ),
+    DropdownMenuItem(value: EnumValueType.datetime_, child: Text('Datetime')),
     DropdownMenuItem(value: EnumValueType.int_, child: Text('int')),
     DropdownMenuItem(
       value: EnumValueType.floatStrict_,

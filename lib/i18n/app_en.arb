@@ -78,6 +78,22 @@
     }
   },
   "csvEncodingError": "Only UTF-8 CSV files can be read. Save the file as UTF-8 and try again.",
+  "exportCsv": "Export to CSV",
+  "csvExportTarget": "Collection to export",
+  "csvExportTitle": "Export to CSV",
+  "csvExportDescription": "Exports all {count} items of the collection \"{name}\" to CSV. Nested data is written as JSON text in one cell, so use a type that can hold long text in the destination.",
+  "@csvExportDescription": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "name": {"type": "String"}
+    }
+  },
+  "csvExportAddBom": "Add a BOM",
+  "csvExportAddBomSubtitle": "If enabled, a BOM is added at the beginning of the file. Use this so that spreadsheet applications read it as UTF-8.",
+  "csvExportReplaceLineBreaks": "Replace line breaks in values with spaces",
+  "csvExportReplaceLineBreaksSubtitle": "For applications that cannot read line breaks in values. If enabled, the line breaks in values are lost.",
+  "csvExportSuccess": "CSV saved successfully.",
+  "csvExportValueError": "Some values cannot be converted to CSV.",
   "newDbName": "(New DB)",
   "@tree_section": {
     "description": "------ Tree View ------"

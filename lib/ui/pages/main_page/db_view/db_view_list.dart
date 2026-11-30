@@ -9,6 +9,7 @@ import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/filte
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/filter_dialog.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/filtered_item.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/list_widgets.dart';
+import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/list_toolbar.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/pagination_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -89,35 +90,41 @@ class _DbViewListState extends State<DbViewList> {
     final l10n = _l10n;
     final chips = <Widget>[];
     if (_searchQuery.isNotEmpty) {
-      chips.add(ActiveChip(
-        label: '"$_searchQuery"',
-        onDeleted: () {
-          _tecSearch.clear();
-          setState(() {
-            _searchQuery = '';
-            _pageIndex = 0;
-          });
-        },
-      ));
+      chips.add(
+        ActiveChip(
+          label: '"$_searchQuery"',
+          onDeleted: () {
+            _tecSearch.clear();
+            setState(() {
+              _searchQuery = '';
+              _pageIndex = 0;
+            });
+          },
+        ),
+      );
     }
     if (_filterData.isFilterEnabled()) {
-      chips.add(ActiveChip(
-        label: l10n.listFilter,
-        onDeleted: () => setState(() {
-          _filterData = FilterData(null, null);
-          _filterFormState = null;
-          _pageIndex = 0;
-        }),
-      ));
+      chips.add(
+        ActiveChip(
+          label: l10n.listFilter,
+          onDeleted: () => setState(() {
+            _filterData = FilterData(null, null);
+            _filterFormState = null;
+            _pageIndex = 0;
+          }),
+        ),
+      );
     }
     if (_isDateFilterActive) {
-      chips.add(ActiveChip(
-        label: '${l10n.dateFilterTitle}: ${_dateFilter.key}',
-        onDeleted: () => setState(() {
-          _dateFilter = DateRangeFilter(useLocal: _dateFilter.useLocal);
-          _pageIndex = 0;
-        }),
-      ));
+      chips.add(
+        ActiveChip(
+          label: '${l10n.dateFilterTitle}: ${_dateFilter.key}',
+          onDeleted: () => setState(() {
+            _dateFilter = DateRangeFilter(useLocal: _dateFilter.useLocal);
+            _pageIndex = 0;
+          }),
+        ),
+      );
     }
 
     if (selectedTarget == null) {
@@ -131,145 +138,37 @@ class _DbViewListState extends State<DbViewList> {
   }
 
   Widget _buildToolbar() {
-    final l10n = _l10n;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        child: Row(
-          children: [
-            Text(l10n.listTarget),
-            const SizedBox(width: 8),
-            _buildStringDropdown(
-              items: localDB.raw.keys.toList(),
-              selectedValue: selectedTarget,
-              hintText: l10n.listPleaseSelect,
-              onChanged: (String? s) {
-                setState(() {
-                  selectedTarget = s;
-                  _resetFilter();
-                });
-              },
-            ),
-            const SizedBox(width: 12),
-            Text(l10n.listPerPage),
-            const SizedBox(width: 8),
-            DropdownButton<int>(
-              value: _itemsPerPage,
-              items: const [10, 20, 50, 100, 200]
-                  .map((v) => DropdownMenuItem(value: v, child: Text('$v')))
-                  .toList(),
-              onChanged: (int? v) {
-                if (v != null) {
-                  setState(() {
-                    _itemsPerPage = v;
-                    _pageIndex = 0;
-                  });
-                }
-              },
-            ),
-            _toolbarDivider(),
-            IconButton(
-              icon: Icon(
-                Icons.filter_list,
-                color: _filterData.isFilterEnabled()
-                    ? Theme.of(context).colorScheme.primary
-                    : null,
-              ),
-              tooltip: l10n.listFilter,
-              onPressed: () async {
-                final result = await showDialog<
-                    ({FilterData filterData, FilterFormState formState})>(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (context) => FilterDialog(
-                    initial: _filterFormState,
-                    availableKeys: (_collectKeys().toList()..sort()),
-                  ),
-                );
-                if (result != null) {
-                  setState(() {
-                    _filterData = result.filterData;
-                    _filterFormState = result.formState;
-                    _pageIndex = 0;
-                  });
-                }
-              },
-            ),
-            IconButton(
-              icon: Icon(
-                Icons.calendar_month,
-                color: _isDateFilterActive
-                    ? Theme.of(context).colorScheme.primary
-                    : null,
-              ),
-              tooltip: l10n.dateFilterTitle,
-              onPressed: _openDateRangeFilter,
-            ),
-            _toolbarDivider(),
-            Text(l10n.listSortBy),
-            const SizedBox(width: 4),
-            DropdownButton<String?>(
-              value: _collectKeys().contains(_sortKey) ? _sortKey : null,
-              hint: const Text('-'),
-              items: [
-                const DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text('-'),
-                ),
-                ...(_collectKeys().toList()..sort()).map(
-                  (k) => DropdownMenuItem<String?>(value: k, child: Text(k)),
-                ),
-              ],
-              onChanged: (v) => setState(() {
-                _sortKey = v;
-                _pageIndex = 0;
-              }),
-            ),
-            if (_sortKey != null)
-              IconButton(
-                icon: Icon(
-                  _sortAscending ? Icons.arrow_upward : Icons.arrow_downward,
-                ),
-                tooltip: _sortAscending ? l10n.sortAscending : l10n.sortDescending,
-                onPressed: () => setState(() {
-                  _sortAscending = !_sortAscending;
-                  _pageIndex = 0;
-                }),
-              ),
-            _toolbarDivider(),
-            IconButton(
-              icon: const Icon(Icons.merge_type),
-              tooltip: l10n.listMerge,
-              onPressed: () => _merge(),
-            ),
-            IconButton(
-              icon: const Icon(Icons.transform),
-              tooltip: l10n.listConvertType,
-              onPressed: selectedTarget == null
-                  ? null
-                  : () async {
-                      final changed = await convertTypeFlow(
-                        context,
-                        selectedTarget!,
-                        _collectKeys().toList()..sort(),
-                      );
-                      if (changed && mounted) setState(_searchFilter);
-                    },
-            ),
-            IconButton(
-              icon: Icon(
-                Icons.delete_outline,
-                color: selectedTarget != null
-                    ? Theme.of(context).colorScheme.error
-                    : null,
-              ),
-              tooltip: l10n.listRemoveCollection,
-              onPressed: selectedTarget == null ? null : _removeCollection,
-            ),
-          ],
-        ),
-      ),
+    final target = selectedTarget;
+    return ListToolbar(
+      collections: localDB.raw.keys.toList(),
+      selectedTarget: target,
+      onTargetChanged: (String? s) => setState(() {
+        selectedTarget = s;
+        _resetFilter();
+      }),
+      itemsPerPage: _itemsPerPage,
+      onItemsPerPageChanged: (int v) => setState(() {
+        _itemsPerPage = v;
+        _pageIndex = 0;
+      }),
+      isFilterActive: _filterData.isFilterEnabled(),
+      onFilter: _openFilter,
+      isDateFilterActive: _isDateFilterActive,
+      onDateFilter: _openDateRangeFilter,
+      sortKeys: _collectKeys().toList()..sort(),
+      sortKey: _sortKey,
+      onSortKeyChanged: (String? v) => setState(() {
+        _sortKey = v;
+        _pageIndex = 0;
+      }),
+      sortAscending: _sortAscending,
+      onToggleSortOrder: () => setState(() {
+        _sortAscending = !_sortAscending;
+        _pageIndex = 0;
+      }),
+      onMerge: _merge,
+      onConvertType: target == null ? null : () => _convertType(target),
+      onRemoveCollection: target == null ? null : _removeCollection,
     );
   }
 
@@ -372,9 +271,11 @@ class _DbViewListState extends State<DbViewList> {
   List<FilteredItem> _sortedFilteredItems() {
     if (_sortKey == null) return _filteredItem;
     final sorted = List<FilteredItem>.from(_filteredItem);
-    sorted.sort((a, b) =>
-        _compareValues(a.item[_sortKey!], b.item[_sortKey!]) *
-        (_sortAscending ? 1 : -1));
+    sorted.sort(
+      (a, b) =>
+          _compareValues(a.item[_sortKey!], b.item[_sortKey!]) *
+          (_sortAscending ? 1 : -1),
+    );
     return sorted;
   }
 
@@ -391,28 +292,31 @@ class _DbViewListState extends State<DbViewList> {
     });
   }
 
-  Widget _toolbarDivider() => Container(
-        width: 1,
-        height: 24,
-        margin: const EdgeInsets.symmetric(horizontal: 8),
-        color: Theme.of(context).colorScheme.outlineVariant,
-      );
+  Future<void> _openFilter() async {
+    final result =
+        await showDialog<({FilterData filterData, FilterFormState formState})>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => FilterDialog(
+            initial: _filterFormState,
+            availableKeys: (_collectKeys().toList()..sort()),
+          ),
+        );
+    if (result == null) return;
+    setState(() {
+      _filterData = result.filterData;
+      _filterFormState = result.formState;
+      _pageIndex = 0;
+    });
+  }
 
-  Widget _buildStringDropdown({
-    required List<String> items,
-    required String? selectedValue,
-    required ValueChanged<String?> onChanged,
-    required String hintText,
-  }) {
-    return DropdownButton<String>(
-      value: selectedValue,
-      hint: Text(hintText),
-      isExpanded: false,
-      items: items
-          .map((v) => DropdownMenuItem<String>(value: v, child: Text(v)))
-          .toList(),
-      onChanged: onChanged,
+  Future<void> _convertType(String target) async {
+    final changed = await convertTypeFlow(
+      context,
+      target,
+      _collectKeys().toList()..sort(),
     );
+    if (changed && mounted) setState(_searchFilter);
   }
 
   int _getTotalPages() {
@@ -423,9 +327,8 @@ class _DbViewListState extends State<DbViewList> {
     int total = selectedTarget == null
         ? 1
         : useFiltered
-            ? (_filteredItem.length / _itemsPerPage).ceil()
-            : (localDB.collection(selectedTarget!).length / _itemsPerPage)
-                .ceil();
+        ? (_filteredItem.length / _itemsPerPage).ceil()
+        : (localDB.collection(selectedTarget!).length / _itemsPerPage).ceil();
     return total == 0 ? 1 : total;
   }
 
@@ -439,8 +342,10 @@ class _DbViewListState extends State<DbViewList> {
       ];
     }
     final offset = _pageIndex * _itemsPerPage;
-    final items =
-        _sortedFilteredItems().skip(offset).take(_itemsPerPage).toList();
+    final items = _sortedFilteredItems()
+        .skip(offset)
+        .take(_itemsPerPage)
+        .toList();
     return items.map((item) {
       final itemNumInDb = item.index + 1;
       final jsonStr = const JsonEncoder.withIndent('  ').convert(item.item);
@@ -465,9 +370,11 @@ class _DbViewListState extends State<DbViewList> {
     final raw = localDB.collection(target).raw;
     final indexed = List.generate(raw.length, (i) => (i, raw[i]));
     if (_sortKey != null) {
-      indexed.sort((a, b) =>
-          _compareValues(a.$2[_sortKey!], b.$2[_sortKey!]) *
-          (_sortAscending ? 1 : -1));
+      indexed.sort(
+        (a, b) =>
+            _compareValues(a.$2[_sortKey!], b.$2[_sortKey!]) *
+            (_sortAscending ? 1 : -1),
+      );
     }
     final offset = _pageIndex * _itemsPerPage;
     final page = indexed.skip(offset).take(_itemsPerPage).toList();
@@ -494,9 +401,9 @@ class _DbViewListState extends State<DbViewList> {
 
   void _copyToClipboard(String text) {
     Clipboard.setData(ClipboardData(text: text));
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(_l10n.listCopied)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(_l10n.listCopied)));
   }
 
   Future<void> _merge() async {

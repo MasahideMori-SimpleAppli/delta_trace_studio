@@ -65,8 +65,9 @@ class UtilDrawer {
                 ),
                 onTap: () {
                   Navigator.pop(context);
-                  themeModeNotifier.value =
-                      isDark ? ThemeMode.light : ThemeMode.dark;
+                  themeModeNotifier.value = isDark
+                      ? ThemeMode.light
+                      : ThemeMode.dark;
                 },
               );
             },

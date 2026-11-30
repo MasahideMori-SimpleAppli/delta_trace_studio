@@ -112,4 +112,41 @@ void main() {
       1,
     );
   });
+
+  test('json accepts only JSON of a map or a list', () {
+    final r = UtilConvertType.convert(
+      [
+        {'v': '{"a":{"b":1}}'},
+        {'v': '["x",2]'},
+        {'v': ''},
+        {
+          'v': {'c': 1},
+        },
+      ],
+      'v',
+      EnumConvertType.json_,
+    );
+    expect((r.failedCount, r.changedCount), (0, 3));
+    expect(values(r), [
+      {
+        'a': {'b': 1},
+      },
+      ['x', 2],
+      null,
+      {'c': 1},
+    ]);
+    for (final v in ['30', 'true', '"s"', '{bad', 1]) {
+      expect(
+        UtilConvertType.convert(
+          [
+            {'v': v},
+          ],
+          'v',
+          EnumConvertType.json_,
+        ).failedCount,
+        1,
+        reason: '$v',
+      );
+    }
+  });
 }
