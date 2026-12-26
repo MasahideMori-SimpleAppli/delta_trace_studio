@@ -1,3 +1,8 @@
+## 1.4.0 (2026-12-27)
+
+* CSV import: when the collection already exists, the rows can now be added without duplicates instead of replacing
+  the contents. A row is skipped if the values of all selected keys already exist.
+
 ## 1.3.2 (2026-12-27)
 
 * Updated delta_trace_db to 0.9.0.

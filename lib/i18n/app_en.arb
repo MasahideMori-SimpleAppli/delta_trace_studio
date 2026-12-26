@@ -51,10 +51,50 @@
   "importDbHint": "Import a .dtdb file to get started.",
   "importCsv": "Import CSV",
   "csvCollectionNameTitle": "Target collection name",
-  "csvConfirmReplace": "Collection \"{name}\" already exists. Replace its contents with the CSV?",
-  "@csvConfirmReplace": {
+  "csvModeTitle": "\"{name}\" already exists",
+  "@csvModeTitle": {
     "placeholders": {
       "name": {"type": "String"}
+    }
+  },
+  "csvModeReplace": "Replace all",
+  "csvModeReplaceSubtitle": "Deletes the current {count} items and uses the contents of the CSV.",
+  "@csvModeReplaceSubtitle": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "csvModeAdd": "Add without duplicates",
+  "csvModeAddSubtitle": "The current items are kept.",
+  "csvSkipKeys": "Keys used to find duplicates ({count} selected)",
+  "@csvSkipKeys": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "csvSkipKeysDescription": "A row is not added if the values of all selected keys are the same as those of an existing item or an earlier row.",
+  "csvKeyNotString": "Some existing values are not strings. CSV values are strings, so they are not treated as duplicates.",
+  "csvKeyHasDot": "Names that contain \".\" cannot be used.",
+  "csvBlankRows": "In {count} rows, all selected keys are blank. Blank values are also treated as duplicates of each other.",
+  "@csvBlankRows": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "csvModeRun": "Import",
+  "csvAddSuccess": "Added {added} of {total} rows to \"{name}\" ({skipped} duplicates).",
+  "@csvAddSuccess": {
+    "placeholders": {
+      "total": {"type": "int"},
+      "added": {"type": "int"},
+      "name": {"type": "String"},
+      "skipped": {"type": "int"}
+    }
+  },
+  "csvAddNothing": "There were no rows to add ({skipped} duplicates).",
+  "@csvAddNothing": {
+    "placeholders": {
+      "skipped": {"type": "int"}
     }
   },
   "csvImportSuccess": "Imported {count} items into \"{name}\".",
