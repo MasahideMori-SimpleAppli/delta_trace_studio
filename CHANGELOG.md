@@ -1,3 +1,8 @@
+## 1.3.1 (2026-12-26)
+
+* Updated delta_trace_db to 0.8.1.
+* Query: the merge query can now be run. Previously it always failed with an error (DeltaTraceDB 0.8.1).
+
 ## 1.3.0 (2026-12-26)
 
 * Updated delta_trace_db to 0.8.0.
