@@ -1,3 +1,11 @@
+## 1.3.2 (2026-12-27)
+
+* Updated delta_trace_db to 0.9.0.
+* Query: `skipDuplicateKeys` can be used in the add and addCsv queries to skip items that already exist.
+* Query: with `auto_`, strings can now be compared in magnitude, and lists and maps are compared by their contents.
+  Sorting keeps the order of items with equal values.
+* Query: an update, delete or add query that fails no longer changes the data or leaves an empty collection.
+
 ## 1.3.1 (2026-12-26)
 
 * Updated delta_trace_db to 0.8.1.
