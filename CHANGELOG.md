@@ -1,3 +1,13 @@
+## 1.3.0 (2026-12-26)
+
+* Updated delta_trace_db to 0.8.0.
+* Added copying of a collection under another name.
+* Added masking: the values of the selected keys, including nested keys, are overwritten in all items
+  of a collection, e.g. to hide personal information. The keys can also be added to items that do not
+  have them, so that it is not possible to tell which items had a value.
+* Query: the copyCollection, mask and getKeys queries can be run.
+* Merge: a failed merge no longer leaves an empty output collection (DeltaTraceDB 0.8.0).
+
 ## 1.2.0 (2026-12-01)
 
 * Updated delta_trace_db to 0.7.0.

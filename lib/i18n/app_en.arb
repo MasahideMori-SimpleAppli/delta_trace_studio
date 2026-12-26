@@ -150,6 +150,41 @@
       "count": {"type": "int"}
     }
   },
+  "listCopyCollection": "Copy collection",
+  "copyCollectionName": "New collection name",
+  "copyCollectionExists": "A collection with this name already exists.",
+  "copyCollectionSuccess": "Copied to \"{name}\".",
+  "@copyCollectionSuccess": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "listMask": "Mask values",
+  "maskDescription": "Overwrites the values of the selected keys in all {count} items of the collection \"{name}\", including items hidden by filters or search. This cannot be undone, so copy the collection first if you still need the original values.",
+  "@maskDescription": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "name": {"type": "String"}
+    }
+  },
+  "maskKeys": "Keys to mask ({count} selected)",
+  "@maskKeys": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "maskValueType": "Type of the mask value",
+  "maskTypeJson": "JSON (number, true / false, null, etc.)",
+  "maskValue": "Mask value",
+  "maskAddMissing": "Also add the keys to items that do not have them",
+  "maskAddMissingSubtitle": "If enabled, whether an item originally had a value is also hidden.",
+  "maskRun": "Mask",
+  "maskSuccess": "Masked {count} items.",
+  "@maskSuccess": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "listConfirmTitle": "Confirmation",
   "listConfirmRemoveBody": "The displayed collection will be deleted from the database.\nAre you sure?",
   "listOperationFailed": "The operation failed.",

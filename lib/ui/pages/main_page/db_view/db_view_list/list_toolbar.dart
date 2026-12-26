@@ -24,7 +24,9 @@ class ListToolbar extends StatelessWidget {
   /// * [sortAscending] : Whether to sort in ascending order.
   /// * [onToggleSortOrder] : Switches between ascending and descending order.
   /// * [onMerge] : Merges collections.
+  /// * [onCopyCollection] : Copies the collection under another name.
   /// * [onConvertType] : Converts the type of a key.
+  /// * [onMask] : Overwrites the values of keys with a mask value.
   /// * [onRemoveCollection] : Removes the collection.
   const ListToolbar({
     super.key,
@@ -43,7 +45,9 @@ class ListToolbar extends StatelessWidget {
     required this.sortAscending,
     required this.onToggleSortOrder,
     required this.onMerge,
+    required this.onCopyCollection,
     required this.onConvertType,
+    required this.onMask,
     required this.onRemoveCollection,
   });
 
@@ -62,7 +66,9 @@ class ListToolbar extends StatelessWidget {
   final bool sortAscending;
   final VoidCallback onToggleSortOrder;
   final VoidCallback onMerge;
+  final VoidCallback? onCopyCollection;
   final VoidCallback? onConvertType;
+  final VoidCallback? onMask;
   final VoidCallback? onRemoveCollection;
 
   @override
@@ -153,9 +159,19 @@ class ListToolbar extends StatelessWidget {
               onPressed: onMerge,
             ),
             IconButton(
+              icon: const Icon(Icons.library_add_outlined),
+              tooltip: l10n.listCopyCollection,
+              onPressed: onCopyCollection,
+            ),
+            IconButton(
               icon: const Icon(Icons.transform),
               tooltip: l10n.listConvertType,
               onPressed: onConvertType,
+            ),
+            IconButton(
+              icon: const Icon(Icons.visibility_off_outlined),
+              tooltip: l10n.listMask,
+              onPressed: onMask,
             ),
             IconButton(
               icon: Icon(

@@ -10,6 +10,7 @@ import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/filte
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/filtered_item.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/list_widgets.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/list_toolbar.dart';
+import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/mask_flow.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/pagination_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -167,7 +168,9 @@ class _DbViewListState extends State<DbViewList> {
         _pageIndex = 0;
       }),
       onMerge: _merge,
+      onCopyCollection: target == null ? null : () => _copyCollection(target),
       onConvertType: target == null ? null : () => _convertType(target),
+      onMask: target == null ? null : () => _mask(target),
       onRemoveCollection: target == null ? null : _removeCollection,
     );
   }
@@ -317,6 +320,20 @@ class _DbViewListState extends State<DbViewList> {
       _collectKeys().toList()..sort(),
     );
     if (changed && mounted) setState(_searchFilter);
+  }
+
+  Future<void> _copyCollection(String target) async {
+    final String? name = await copyCollectionFlow(context, target);
+    if (name == null || !mounted) return;
+    setState(() {
+      selectedTarget = name;
+      _resetFilter();
+    });
+  }
+
+  Future<void> _mask(String target) async {
+    final masked = await maskFlow(context, target);
+    if (masked && mounted) setState(_searchFilter);
   }
 
   int _getTotalPages() {
