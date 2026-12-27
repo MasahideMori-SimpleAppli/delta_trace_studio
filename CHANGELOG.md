@@ -1,3 +1,12 @@
+## 1.4.2 (2026-12-28)
+
+* Updated delta_trace_db to 0.10.1.
+* CSV export: a collection can now be exported even if a list or a map in it contains `NaN` or `Infinity`.
+  They are written in the same form as in the saved files, e.g. `{"$float":"NaN"}`.
+* Bulk conversion to JSON: values in this form are converted back to `NaN` and `Infinity`.
+* Bulk conversion to double: the strings `NaN`, `Infinity` and `-Infinity` can now be converted. Numbers that are too
+  large for a double (e.g. `1e999`) are still rejected.
+
 ## 1.4.1 (2026-12-28)
 
 * Updated delta_trace_db to 0.10.0.

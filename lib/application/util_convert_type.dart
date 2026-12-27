@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+// ignore: implementation_imports
+import 'package:delta_trace_db/src/db/util_non_finite.dart';
+
 /// (en) The type that values of a key are converted to.
 ///
 /// (ja) キーの値の変換後の型です。
@@ -74,7 +77,8 @@ class UtilConvertType {
         if (!ok) {
           if (failed == 0) firstFailed = v;
           failed++;
-        } else if (nv.runtimeType != v.runtimeType || nv != v) {
+        } else if (!identical(nv, v) &&
+            (nv.runtimeType != v.runtimeType || nv != v)) {
           copy[key] = nv;
           changed++;
         }
@@ -86,19 +90,21 @@ class UtilConvertType {
 
   /// (en) Converts one value. Returns (false, null) if it cannot be converted.
   /// int uses int.parse rules (surrounding whitespace is ignored, 0x is
-  /// accepted), double uses double.parse rules but rejects NaN and infinity
-  /// because they cannot be saved as JSON, bool accepts "true" / "false"
+  /// accepted), double uses double.parse rules but rejects numbers that are
+  /// too large and become infinity (e.g. "1e999"), bool accepts "true" / "false"
   /// in any case, as with EnumValueType.boolean_, and JSON accepts maps,
   /// lists, and strings that are JSON of a map or a list (e.g. the cells of
-  /// nested data in a CSV made with UtilCsv.fromItems).
+  /// nested data in a CSV made with UtilCsv.fromItems). NaN and infinity in
+  /// them, such as `{"$float":"NaN"}`, are converted back to doubles.
   ///
   /// (ja) 値を1つ変換します。変換できない場合は (false, null) を返します。
   /// int は int.parse の規則（前後の空白は無視、0x も可）、double は
-  /// double.parse の規則ですが、JSON で保存できない NaN と無限大は不可とします。
+  /// double.parse の規則ですが、大きすぎて無限大になる数（例："1e999"）は不可とします。
   /// bool は EnumValueType.boolean_ と同じく、大文字小文字を問わず
   /// "true" / "false" を受け付けます。JSON は Map、リスト、及び Map かリストの
   /// JSON である文字列（例：UtilCsv.fromItems で作った CSV の入れ子のデータのセル）を
-  /// 受け付けます。
+  /// 受け付けます。その中の `{"$float":"NaN"}` のような NaN と無限大は、
+  /// double に戻します。
   ///
   /// * [v] : A non-null value.
   /// * [type] : The target type.
@@ -116,7 +122,10 @@ class UtilConvertType {
           String() => double.tryParse(v),
           _ => null,
         };
-        return (r != null && r.isFinite) ? (true, r) : (false, null);
+        if (r == null) return (false, null);
+        final overflowed =
+            r.isInfinite && v is String && v.contains(RegExp('[0-9]'));
+        return overflowed ? (false, null) : (true, r);
       case EnumConvertType.bool_:
         if (v is bool) return (true, v);
         final s = v is String ? v.toLowerCase() : null;
@@ -131,7 +140,9 @@ class UtilConvertType {
         if (v is! String) return (false, null);
         try {
           final r = jsonDecode(v);
-          return (r is Map || r is List) ? (true, r) : (false, null);
+          return (r is Map || r is List)
+              ? (true, UtilNonFinite.decode(r))
+              : (false, null);
         } on FormatException {
           return (false, null);
         }
