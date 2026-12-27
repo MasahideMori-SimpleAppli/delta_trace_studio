@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:delta_trace_db/delta_trace_db.dart';
+// ignore: implementation_imports
+import 'package:delta_trace_db/src/db/util_non_finite.dart';
 import 'package:delta_trace_studio/main.dart';
 import 'package:delta_trace_studio/src/generated/i18n/app_localizations.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/collection_actions.dart';
@@ -108,7 +110,7 @@ class _MaskDialogState extends State<MaskDialog> {
   ({dynamic value})? _readValue() {
     if (!_isJson) return (value: _text);
     try {
-      return (value: jsonDecode(_text));
+      return (value: UtilNonFinite.decode(jsonDecode(_text)));
     } on FormatException {
       return null;
     }

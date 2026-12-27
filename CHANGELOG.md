@@ -1,3 +1,12 @@
+## 1.4.1 (2026-12-28)
+
+* Updated delta_trace_db to 0.10.0.
+* Data that contains `NaN` or `Infinity` can now be shown, searched, copied, edited and saved. They are shown in the same
+  form as in the saved files, e.g. `{"$float": "NaN"}`, and this form can also be entered when editing an item or
+  as a JSON mask value.
+* Query: the results of some queries changed, e.g. `datetime_` conditions, paging and merge.
+  See the changelog of delta_trace_db 0.10.0.
+
 ## 1.4.0 (2026-12-27)
 
 * CSV import: when the collection already exists, the rows can now be added without duplicates instead of replacing

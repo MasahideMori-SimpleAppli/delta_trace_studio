@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+// ignore: implementation_imports
+import 'package:delta_trace_db/src/db/util_non_finite.dart';
 import 'package:delta_trace_studio/src/generated/i18n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -235,7 +237,9 @@ class _EditItemDialogState extends State<_EditItemDialog> {
         ElevatedButton(
           onPressed: () {
             try {
-              final newItem = jsonDecode(_ctrl.text) as Map<String, dynamic>;
+              final newItem =
+                  UtilNonFinite.decodeMap(jsonDecode(_ctrl.text))
+                      as Map<String, dynamic>;
               Navigator.pop(context, newItem);
             } catch (_) {
               setState(() => _jsonError = l10n.listInvalidJson);

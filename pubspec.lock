@@ -101,10 +101,10 @@ packages:
     dependency: "direct main"
     description:
       name: delta_trace_db
-      sha256: "738b55452e3976f0c19cc5a29b3e22232653b196a83dc72e4a0164d330e689fc"
+      sha256: a91aced2bfd95ea6b74cce71cd7e6c99c8a4e3683106c07fb7384cac74e08604
       url: "https://pub.dev"
     source: hosted
-    version: "0.9.0"
+    version: "0.10.0"
   fake_async:
     dependency: transitive
     description:

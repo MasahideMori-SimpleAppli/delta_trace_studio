@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+// ignore: implementation_imports
+import 'package:delta_trace_db/src/db/util_non_finite.dart';
 import 'package:delta_trace_studio/main.dart';
 import 'package:delta_trace_studio/src/generated/i18n/app_localizations.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/db_view_list/collection_actions.dart';
@@ -223,7 +225,9 @@ class _DbViewListState extends State<DbViewList> {
 
   bool _matchesSearch(Map<String, dynamic> item) {
     if (_searchQuery.isEmpty) return true;
-    return jsonEncode(item).toLowerCase().contains(_searchQuery);
+    return jsonEncode(
+      UtilNonFinite.encode(item, strict: false),
+    ).toLowerCase().contains(_searchQuery);
   }
 
   void _searchFilter() {
@@ -365,7 +369,9 @@ class _DbViewListState extends State<DbViewList> {
         .toList();
     return items.map((item) {
       final itemNumInDb = item.index + 1;
-      final jsonStr = const JsonEncoder.withIndent('  ').convert(item.item);
+      final jsonStr = const JsonEncoder.withIndent(
+        '  ',
+      ).convert(UtilNonFinite.encode(item.item, strict: false));
       return ItemCard(
         itemNum: itemNumInDb,
         jsonStr: jsonStr,
@@ -398,7 +404,9 @@ class _DbViewListState extends State<DbViewList> {
     return page.map((entry) {
       final originalIndex = entry.$1;
       final item = entry.$2;
-      final jsonStr = const JsonEncoder.withIndent('  ').convert(item);
+      final jsonStr = const JsonEncoder.withIndent(
+        '  ',
+      ).convert(UtilNonFinite.encode(item, strict: false));
       return ItemCard(
         itemNum: originalIndex + 1,
         jsonStr: jsonStr,

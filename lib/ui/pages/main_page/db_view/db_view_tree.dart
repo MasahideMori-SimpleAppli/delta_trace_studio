@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:delta_trace_db/delta_trace_db.dart';
+// ignore: implementation_imports
+import 'package:delta_trace_db/src/db/util_non_finite.dart';
 import 'package:delta_trace_studio/main.dart';
 import 'package:delta_trace_studio/src/generated/i18n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -88,7 +90,9 @@ class _DbViewTreeState extends State<DbViewTree> {
           : collection.length;
       for (int i = 0; i < sampleCount; i++) {
         final record = collection.raw[i];
-        String jsonString = jsonEncode(record);
+        String jsonString = jsonEncode(
+          UtilNonFinite.encode(record, strict: false),
+        );
         if (jsonString.length > maxFieldLength) {
           jsonString = '${jsonString.substring(0, maxFieldLength)}...}';
         }
