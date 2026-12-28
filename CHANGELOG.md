@@ -1,6 +1,6 @@
 ## 1.4.3 (2026-12-28)
 
-* Updated delta_trace_db to 0.11.0. The features of the editor have not changed.
+* Updated delta_trace_db to 0.11.1. The features of the editor have not changed.
 
 ## 1.4.2 (2026-12-28)
 
