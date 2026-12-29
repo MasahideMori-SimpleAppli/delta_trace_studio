@@ -1,5 +1,4 @@
 import 'package:delta_trace_studio/infrastructure/encryption/enum_encryption_formats.dart';
-import 'package:delta_trace_studio/main.dart';
 import 'package:delta_trace_studio/src/generated/i18n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,6 +23,11 @@ class ExportOptions {
   ///
   /// (ja) ファイルを AES-GCM で暗号化するかどうか。
   bool useAesGcm = false;
+
+  /// (en) The length of the AES-GCM key in bits (128, 192 or 256).
+  ///
+  /// (ja) AES-GCM の鍵の長さ（ビット数。128、192、256 のいずれか）。
+  int aesKeyBits = 256;
 }
 
 /// (en) Shows the decrypted content of a file.
@@ -207,72 +211,6 @@ Future<EnumEncryptionFormats?> showLoadFormatDialog(BuildContext context) {
             onPressed: () => Navigator.pop(dialogContext, null),
           ),
         ],
-      );
-    },
-  );
-}
-
-/// (en) Asks the user for an AES-GCM key in hexadecimal.
-/// The input is kept in aesGcmKeyController.
-///
-/// (ja) AES-GCM の鍵を16進数でユーザーに入力してもらいます。
-/// 入力内容は aesGcmKeyController に保持されます。
-///
-/// * [context] : The context used to show the dialog.
-///
-/// Returns the entered key (empty or 32 / 48 / 64 characters),
-/// or null if cancelled.
-Future<String?> showHEXKeyInputDialog(BuildContext context) {
-  final l10n = AppLocalizations.of(context)!;
-  bool obscure = true;
-  return showDialog<String>(
-    context: context,
-    builder: (dialogContext) {
-      String? keyError;
-      return StatefulBuilder(
-        builder: (dialogContext, setDialogState) {
-          return AlertDialog(
-            title: Text(l10n.dialog_aesGcmTitle),
-            content: TextField(
-              controller: aesGcmKeyController,
-              obscureText: obscure,
-              decoration: InputDecoration(
-                labelText: "Hex key: 32 / 48 / 64 chars (= 16 / 24 / 32 bytes)",
-                errorText: keyError,
-                suffixIcon: IconButton(
-                  icon: Icon(obscure ? Icons.visibility_off : Icons.visibility),
-                  onPressed: () => setDialogState(() => obscure = !obscure),
-                ),
-              ),
-              onChanged: (_) {
-                if (keyError != null) {
-                  setDialogState(() => keyError = null);
-                }
-              },
-              maxLines: 1,
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext, null),
-                child: Text(l10n.cancel),
-              ),
-              TextButton(
-                onPressed: () {
-                  final key = aesGcmKeyController.text.trim();
-                  if (key.isNotEmpty &&
-                      key.length != 32 &&
-                      key.length != 48 &&
-                      key.length != 64) {
-                    setDialogState(() => keyError = l10n.aesKeyLengthError);
-                    return;
-                  }
-                  Navigator.pop(dialogContext, key);
-                },
-                child: Text(l10n.ok),
-              ),
-            ],
-          );
-        },
       );
     },
   );

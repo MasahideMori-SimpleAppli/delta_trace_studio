@@ -168,6 +168,23 @@
   "filterKeyRequired": "Key is required when filter is enabled.",
   "exportSuccess": "DB saved successfully.",
   "aesKeyLengthError": "Key must be 32, 48, or 64 characters.",
+  "aesKeyLengthErrorSelected": "Key must be {length} characters.",
+  "@aesKeyLengthErrorSelected": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "aesKeySize": "Key length",
+  "aesKeySize256": "256 bit (recommended)",
+  "aesKeySize192": "192 bit (slow)",
+  "aesKeySize128": "128 bit",
+  "slowEncryptionTitle": "This will take time",
+  "slowEncryptionKey": "The fast method does not support 48-character (192 bit) keys.",
+  "slowEncryptionPage": "The fast method cannot be used, because this page was not opened with https or localhost.",
+  "slowEncryptionTime": "It takes about 1 second per 1 MB of data, and the screen freezes during that time. Do you want to continue?",
+  "continueLabel": "Continue",
   "themeDark": "Switch to dark mode",
   "themeLight": "Switch to light mode",
   "listFilter": "Filter",

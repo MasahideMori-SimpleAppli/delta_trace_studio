@@ -1,3 +1,11 @@
+## 1.5.0 (2026-12-29)
+
+* AES-GCM encryption and decryption are now much faster with 128 bit and 256 bit keys (`webcrypto` is used).
+  Encrypted files of earlier versions can still be opened.
+* The length of the key can now be selected when exporting an encrypted file. Previously, it was decided by the entered key.
+* A dialog is now shown before a slow process: with a 192 bit key, or if the page was not opened with https or localhost.
+* Dart 3.13.3 or later is now required to build.
+
 ## 1.4.5 (2026-12-29)
 
 * Updated delta_trace_db to 0.11.3. The features of the editor have not changed.

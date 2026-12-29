@@ -9,6 +9,7 @@ import 'package:delta_trace_studio/ui/pages/main_page/csv_export_flow.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/csv_import_flow.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/db_view/enum_view_mode.dart';
+import 'package:delta_trace_studio/ui/pages/main_page/aes_key_dialogs.dart';
 import 'package:delta_trace_studio/ui/pages/main_page/main_page_dialogs.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -180,10 +181,10 @@ class _MainPageState extends State<MainPage> {
       if (file == null) return;
       final bytes = await file.readAsBytes();
       if (!mounted) return;
-      final String? hexKey = await showHEXKeyInputDialog(context);
+      final String? hexKey = await askAesGcmKey(context);
       if (hexKey == null || !mounted) return;
       try {
-        final decrypted = AesGcm().decryptJson(bytes, hexKey);
+        final decrypted = await AesGcm().decryptJson(bytes, hexKey);
         final pretty = const JsonEncoder.withIndent('  ').convert(decrypted);
         if (!mounted) return;
         await showDecryptResultDialog(context, file.name, pretty);
@@ -238,9 +239,10 @@ class _MainPageState extends State<MainPage> {
           });
         } else if (format == EnumEncryptionFormats.aesGcm) {
           if (!mounted) return;
-          final String? hexKey = await showHEXKeyInputDialog(context);
+          final String? hexKey = await askAesGcmKey(context);
           if (hexKey != null) {
-            final decrypted = AesGcm().decryptJson(bytes, hexKey);
+            final decrypted = await AesGcm().decryptJson(bytes, hexKey);
+            if (!mounted) return;
             final newDB = DeltaTraceDatabase.fromDict(decrypted);
             setState(() {
               localDB = newDB;
@@ -298,10 +300,13 @@ class _MainPageState extends State<MainPage> {
       bool saved;
       if (result.useAesGcm) {
         if (!mounted) return;
-        final String? hexKey = await showHEXKeyInputDialog(context);
+        final String? hexKey = await askAesGcmKey(
+          context,
+          exportOptions: result,
+        );
         if (hexKey == null) return;
         saved = await UtilExportDTDB.exportDTDB(
-          AesGcm().encryptJson(localDB.toDict(), hexKey).toList(),
+          await AesGcm().encryptJson(localDB.toDict(), hexKey),
           result.isLocalTime,
           result.useMicroseconds,
         );
