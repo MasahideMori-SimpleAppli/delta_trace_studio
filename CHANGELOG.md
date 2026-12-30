@@ -1,3 +1,7 @@
+## 1.5.1 (2026-12-30)
+
+* Updated delta_trace_db to 0.11.4. The features of the editor have not changed.
+
 ## 1.5.0 (2026-12-29)
 
 * AES-GCM encryption and decryption are now much faster with 128 bit and 256 bit keys (`webcrypto` is used).
