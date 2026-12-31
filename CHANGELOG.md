@@ -1,3 +1,7 @@
+## 1.5.2 (2026-12-31)
+
+* Updated delta_trace_db to 0.12.0. The features of the editor have not changed.
+
 ## 1.5.1 (2026-12-30)
 
 * Updated delta_trace_db to 0.11.4. The features of the editor have not changed.
